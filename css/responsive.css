@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Global Responsive & Accessibility
+   ========================================================================== */
+
+/* Focus visible: keep ring on top of skewed elements */
+.option-hitbox:focus-visible ~ .option-svg,
+.slink-card:focus-visible,
+.p3r-skill-tab:focus-visible,
+.p3r-mail-row:focus-visible,
+.p3r-about-btn:focus-visible,
+.modal-close-btn:focus-visible,
+.slink-hud-btn:focus-visible {
+  outline: 2px solid #7de6fd;
+  outline-offset: 3px;
+}
+
+/* Reduced motion: keep opacity fades only, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .p3r-loading-screen,
+  .menu-profile-header,
+  .option-item,
+  .slink-card,
+  .p3r-stat-row,
+  .p3r-mail-phone-wrap,
+  .p3r-geometric-header {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .p3r-contact-screen.active .p3r-mail-phone-wrap {
+    transform: skewX(var(--mail-skew)) rotate(var(--mail-rot)) !important;
+  }
+
+  .option-item.selected .option-text { animation: none !important; }
+  .pulse-anim { animation: none !important; }
+  .loading-dots span { animation: none !important; opacity: 1 !important; }
+}
+
+/* Small height fine-tuning */
+@media (max-height: 620px) {
+  .menu-profile-header { top: 2.4vh; }
+  .profile-name-text { font-size: clamp(1.4rem, 2vw, 2rem); }
+  .profile-accent-line { margin-top: 0.35rem; }
+  .hud-controls { bottom: 0.75rem; }
+}
+
+/* Very narrow screens */
+@media (max-width: 380px) {
+  .profile-name-text { font-size: 1.35rem; }
+  .profile-accent-line { width: 110px; }
+  .control-text { font-size: 0.85rem; }
+  .control-key { min-width: 1.5rem; height: 1.3rem; font-size: 0.62rem; }
+}
